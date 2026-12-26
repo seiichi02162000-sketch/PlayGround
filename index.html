@@ -14,7 +14,9 @@
 #vignette{position:absolute;inset:0;box-shadow:inset 0 0 110px rgba(0,10,13,.72)}
 #start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(4,17,22,.52),rgba(4,17,22,.72));pointer-events:auto}.panel{text-align:center}.panel h1{font-size:64px;font-weight:200;letter-spacing:16px;margin:0 0 5px}.panel h1 span{color:#7ed6d4}.panel p{letter-spacing:5px;font-size:10px;color:#a7cdd0}.panel button{margin-top:28px;border:1px solid #82d0d0;background:rgba(15,65,70,.55);color:#dffcff;padding:13px 28px;letter-spacing:4px;font-size:10px;cursor:pointer}
 #damage{position:absolute;inset:0;border:0 solid rgba(255,74,59,.8);transition:.25s}.touch{display:none;position:absolute;bottom:18px;pointer-events:auto}.stick{right:18px;width:88px;height:88px;border:1px solid rgba(180,245,242,.2);border-radius:50%;background:rgba(5,28,33,.25)}.stick i{position:absolute;width:38px;height:38px;left:25px;top:25px;border-radius:50%;background:rgba(170,240,237,.32)}
-@media(max-width:800px){.touch{display:block}.status{width:145px}.map{width:100px!important;height:100px!important}.panel h1{font-size:42px}.panel h1{letter-spacing:8px}#objective{right:12px;bottom:122px;width:190px}.top{left:12px}.status{right:12px}#map{left:12px;bottom:18px;width:105px;height:105px}.map-player{left:49px!important;top:49px!important}}
+@media(max-width:800px),(pointer:coarse){.touch{display:block}.status{width:145px}.map{width:100px!important;height:100px!important}.panel h1{font-size:42px}.panel h1{letter-spacing:8px}#objective{right:12px;bottom:122px;width:190px}.top{left:12px}.status{right:12px}#map{left:12px;bottom:18px;width:105px;height:105px}.map-player{left:49px!important;top:49px!important}}
+.touch{right:18px;bottom:18px;width:112px;height:112px;border:1px solid rgba(180,245,242,.28);border-radius:50%;background:radial-gradient(circle,rgba(170,240,237,.12) 0 20%,rgba(5,28,33,.36) 21% 100%);box-shadow:inset 0 0 24px rgba(130,210,205,.08),0 8px 30px rgba(0,10,13,.25)}
+.touch:before,.touch:after{content:"";position:absolute;left:50%;top:50%;background:rgba(180,245,242,.12);transform:translate(-50%,-50%)}.touch:before{width:78px;height:1px}.touch:after{width:1px;height:78px}.touch i{position:absolute;width:42px;height:42px;left:35px;top:35px;border:1px solid rgba(220,255,252,.32);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(220,255,252,.6),rgba(120,200,197,.42) 70%,rgba(70,145,145,.3));box-shadow:0 0 18px rgba(150,235,230,.18);z-index:2}
 </style>
 </head><body>
 <div id="hud"><div id="vignette"></div><div id="damage"></div>
@@ -23,12 +25,12 @@
 <div class="cross"></div><div id="prompt">[ E ] COLLECT</div><div id="objective"><div class="objective-title">SURFACE BEACON</div><div>Gather <span id="resourceCount">0</span>/3 mineral samples</div><div class="objective-progress"><i id="progress"></i></div></div>
 <div id="map"><div class="map-ring"></div><div class="map-dot" id="dot1" style="left:92px;top:33px"></div><div class="map-dot" id="dot2" style="left:27px;top:86px"></div><div class="map-dot" id="dot3" style="left:78px;top:96px"></div><div class="map-player" id="mapplayer"></div></div>
 <div id="start"><div class="panel"><h1>ABYSS <span>/ 02</span></h1><p>DEPTH IS THE ONLY DIRECTION</p><button id="play">DESCEND</button></div></div>
-<div class="touch" id="stick"><i></i></div></div>
+<div class="touch" id="stick" aria-label="Movement joystick"><i></i></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x09212a);scene.fog=new THREE.FogExp2(0x09212a,.018);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x061923);scene.fog=new THREE.FogExp2(0x08282f,.014);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,500);camera.position.set(0,8,26);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.prepend(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x88dddc,0x061923,1.7));const sun=new THREE.DirectionalLight(0xd7ffff,2);sun.position.set(-30,60,20);scene.add(sun);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(260,260,45,45),new THREE.MeshStandardMaterial({color:0x1b4745,roughness:.95}));floor.rotation.x=-Math.PI/2;const pos=floor.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,Math.sin(x*.12)*1.1+Math.sin(y*.09)*.8-2)}floor.geometry.computeVertexNormals();scene.add(floor);
 // underwater particles
