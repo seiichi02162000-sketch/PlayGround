@@ -1,18 +1,14 @@
-# PlayGround
+# ABYSS / 02
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A complete browser-based underwater survival exploration game.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Controls
+- WASD / Arrow keys: swim
+- Mouse: look
+- Shift: boost
+- E: collect mineral samples
+- Q: descend
+- Mobile: on-screen joystick
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/seiichi02162000-sketch/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/seiichi02162000-sketch/PlayGround)
-
-- 🎮 [Open the project](https://go.ondev.store/seiichi02162000-sketch/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/seiichi02162000-sketch/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/seiichi02162000-sketch/PlayGround).
-- 🛠️ [Check build runs](https://github.com/seiichi02162000-sketch/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/seiichi02162000-sketch/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/seiichi02162000-sketch).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+## Run
+Open `index.html` through the provided development server.
